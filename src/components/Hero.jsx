@@ -4,6 +4,7 @@ import { useRef } from 'react'
 import Button from './Button'
 import { Reveal, RevealWords } from './Reveal'
 import { useMounted, usePrefersReducedMotion, useScrollFrame } from '../hooks/scroll'
+import { BOOKING_URL } from '../data/site'
 const collage = '/assets/hero-collage.webp'
 const collageSm = '/assets/hero-collage-sm.webp'
 const personLeft = '/assets/hero/person-left.webp'
@@ -75,7 +76,7 @@ export default function Hero() {
             />
           </h1>
           <Reveal show={ready} delay={650} from="translate-y-4 scale-95">
-            <Button variant="dark">Let’s talk</Button>
+            <Button variant="dark" href={BOOKING_URL}>Let’s talk</Button>
           </Reveal>
         </div>
 

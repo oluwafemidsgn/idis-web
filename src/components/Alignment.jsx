@@ -6,6 +6,7 @@ const visualSm = '/assets/alignment/alignment-visual-sm.webp'
 const visualMd = '/assets/alignment/alignment-visual-md.webp'
 import { useInView } from '../hooks/scroll'
 import { Reveal, RevealWords } from './Reveal'
+import { BOOKING_URL } from '../data/site'
 
 /**
  * About intro — "Marketing Built Around Your Business Goals" (client copy,
@@ -38,7 +39,7 @@ export default function Alignment() {
             </Reveal>
 
             <Reveal show={inView} delay={650} from="translate-y-4 scale-95">
-              <Button variant="dark">Let’s talk</Button>
+              <Button variant="dark" href={BOOKING_URL}>Let’s talk</Button>
             </Reveal>
           </div>
 

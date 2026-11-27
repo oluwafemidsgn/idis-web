@@ -6,7 +6,7 @@ const logo = '/assets/logo-idis.svg'
 import Button from './Button'
 import { Reveal } from './Reveal'
 import { useMounted } from '../hooks/scroll'
-import { NAV_LINKS } from '../data/site'
+import { BOOKING_URL, NAV_LINKS } from '../data/site'
 
 /**
  * Top navigation — a centered cluster (logo · links · CTA) on desktop.
@@ -92,7 +92,7 @@ export default function Nav({ works = [] }) {
         </ul>
 
         <div className="flex items-center gap-3">
-          <Button variant="blue" href="/contact" className="px-5! py-3! sm:px-8! sm:py-4!">
+          <Button variant="blue" href={BOOKING_URL} className="px-5! py-3! sm:px-8! sm:py-4!">
             Let’s talk
           </Button>
           <button

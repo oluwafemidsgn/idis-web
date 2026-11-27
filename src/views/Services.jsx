@@ -6,7 +6,7 @@ import Cta from '../components/Cta'
 import { Reveal, RevealWords } from '../components/Reveal'
 import { ArrowUpRight, Eyebrow, FadeUp, RevealHeading, SectionHeading, Sparkle } from '../components/ui'
 import { useInView, useMounted } from '../hooks/scroll'
-import { EMAIL, SERVICES, SERVICES_EYEBROW, SERVICES_TITLE } from '../data/site'
+import { BOOKING_URL, EMAIL, SERVICES, SERVICES_EYEBROW, SERVICES_TITLE } from '../data/site'
 
 /** Services — "IDIS — Services V2 (Services-forward)" in the pen.dev file. */
 
@@ -126,7 +126,7 @@ function ServiceCard({ s, index }) {
         <span className={`w-fit rounded-full px-4 py-[6px] text-body font-semibold text-ink ${s.accent}`}>{s.num}</span>
         <h2 className="text-h3 font-semibold text-ink">{s.title}</h2>
         <p className="text-body-lg text-slate">{s.desc}</p>
-        <Button href="/contact" className="mt-auto w-fit">
+        <Button href={BOOKING_URL} className="mt-auto w-fit">
           Let’s talk →
         </Button>
       </Reveal>

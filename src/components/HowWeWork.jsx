@@ -1,9 +1,9 @@
 'use client'
 
-import { Link } from '@/lib/router'
 import { useRef, useState } from 'react'
 import { useInView, useMediaQuery, useScrollFrame } from '../hooks/scroll'
 import { Reveal, RevealWords } from './Reveal'
+import { BOOKING_URL } from '../data/site'
 const discover = '/assets/how-we-work/discover.webp'
 const discoverSm = '/assets/how-we-work/discover-sm.webp'
 const discoverMd = '/assets/how-we-work/discover-md.webp'
@@ -105,12 +105,14 @@ function StackedStep({ step }) {
 
 function TalkButton() {
   return (
-    <Link
-      to="/contact"
+    <a
+      href={BOOKING_URL}
+      target="_blank"
+      rel="noreferrer"
       className="w-fit shrink-0 rounded-[99px] bg-brand px-8 py-4 text-body-lg font-medium text-white transition-opacity hover:opacity-90"
     >
       Let’s talk
-    </Link>
+    </a>
   )
 }
 
