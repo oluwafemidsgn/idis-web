@@ -7,16 +7,12 @@ import { Reveal, RevealWords } from '../components/Reveal'
 import { ArrowUpRight, Check, EyebrowPill, FadeUp, SectionHeading } from '../components/ui'
 import { useMounted } from '../hooks/scroll'
 import { BOOKING_URL, EMAIL, SERVICES, SOCIALS } from '../data/site'
+import { sendToWeb3Forms } from '../lib/web3forms'
 
 /**
  * Contact — "IDIS — Contact" in the pen.dev file.
- * Enquiries are sent through Web3Forms (web3forms.com), which emails each
- * submission to the inbox linked to the access key. The key is public by
- * design — it only lets people send to that inbox — and Web3Forms' free plan
- * requires the request to come from the browser, so it's sent from here.
+ * Enquiries are emailed to the team through Web3Forms (see lib/web3forms).
  */
-
-const WEB3FORMS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_KEY || 'fe6005ea-343b-4649-8511-b90252a0f7be'
 
 const METHODS = [
   { k: 'Email us', v: EMAIL, href: `mailto:${EMAIL}`, bg: 'bg-sun', icon: 'M4 6h16v12H4z M4 7l8 6 8-6' },
@@ -90,17 +86,14 @@ function ContactForm() {
     const data = new FormData(form)
     const name = data.get('name')
     const company = data.get('company')
-    data.append('access_key', WEB3FORMS_KEY)
-    data.append('subject', `New enquiry from ${name}${company ? ` (${company})` : ''} — idisdigital website`)
-    data.append('from_name', 'IDIS Digital website')
-    data.append('help_with', help.join(', ') || 'Not specified')
-
     setStatus('sending')
     setError('')
     try {
-      const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: data, headers: { Accept: 'application/json' } })
-      const json = await res.json().catch(() => ({}))
-      if (!res.ok || json.success === false) throw new Error(json.message || 'The message could not be sent.')
+      await sendToWeb3Forms(data, {
+        subject: `New enquiry from ${name}${company ? ` (${company})` : ''} — idisdigital website`,
+        from_name: 'IDIS Digital website',
+        help_with: help.join(', ') || 'Not specified',
+      })
       form.reset()
       setHelp([])
       setStatus('sent')
